@@ -24,6 +24,7 @@ import { UnauthorizedPage } from '../pages/UnauthorizedPage';
 import { NotFoundPage } from '../pages/NotFoundPage';
 import { SuppliersPage } from '../modules/procurement/suppliers/pages/SuppliersPage';
 import { AddSupplierPage } from '../modules/procurement/suppliers/pages/AddSupplierPage';
+import { SupplierDetailsPage } from '../modules/procurement/suppliers/pages/SupplierDetailsPage';
 
 export const AppRoutes = () => {
   return (
@@ -51,6 +52,7 @@ export const AppRoutes = () => {
           <Route path="/suppliers" element={<SuppliersPage />}>
             <Route path="add" element={<AddSupplierPage />} />
           </Route>
+          <Route path="/suppliers/:supplierId" element={<SupplierDetailsPage />} />
           <Route path="/inventory" element={<StocksPage />} />
           {/* Billing & Subscription Route */}
           <Route path="/billing" element={<BillingPage />} />

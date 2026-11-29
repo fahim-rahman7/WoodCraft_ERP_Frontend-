@@ -2,6 +2,7 @@
 export { ActionButton } from './ActionButton';
 export { Badge } from './Badge';
 export { Card } from './Card';
+export { ConfirmDialog } from './ConfirmDialog';
 export { DashboardShell } from './DashboardShell';
 export { DashedButton } from './DashedButton';
 export { DonutChart } from './DonutChart';

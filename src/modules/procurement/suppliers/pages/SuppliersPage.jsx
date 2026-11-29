@@ -224,7 +224,8 @@ export const SuppliersPage = () => {
                   {filtered.map((supplier) => (
                     <tr
                       key={supplier._id}
-                      className={`transition-colors hover:bg-[#fbf8f4] ${supplier.status === 'INACTIVE' ? 'opacity-60' : ''}`}
+                      onClick={() => navigate(`/suppliers/${supplier._id}`)}
+                      className={`cursor-pointer transition-colors hover:bg-[#fbf8f4] ${supplier.status === 'INACTIVE' ? 'opacity-60' : ''}`}
                     >
                       <td className="px-5 py-3.5">
                         <div className="flex items-center gap-3">
