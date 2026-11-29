@@ -1,13 +1,5 @@
 import { useState } from 'react';
-import {
-  ShieldCheck,
-  KeyRound,
-  ArrowLeft,
-  Clock,
-  Gauge,
-  QrCode,
-  Warehouse,
-} from 'lucide-react';
+import { ShieldCheck, KeyRound, ArrowLeft, Clock, Gauge, QrCode, Warehouse, } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { AuthPageShell } from '../components/AuthPageShell';
 import { AuthBrandPanel } from '../components/AuthBrandPanel';

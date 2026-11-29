@@ -1,31 +1,7 @@
 import { Bar } from 'react-chartjs-2';
 import { ChartColumn, ChartPie, Inbox, Mail, MailPlus, UserPlus, Users } from 'lucide-react';
-import {
-  ActionButton,
-  Badge,
-  Card,
-  DashboardShell,
-  DonutChart,
-  DashedButton,
-  EmptyState,
-  KpiCard,
-  KpiGrid,
-  PageHeader,
-  TableHeader,
-} from './shared';
-import {
-  COLORS,
-  barOptions,
-  formatDate,
-  formatNumber,
-  formatPercent,
-  humanize,
-  initials,
-  lastMonths,
-  monthKey,
-  timeAgo,
-  toneFor,
-} from './dashboardTheme';
+import { ActionButton, Badge, Card, DashboardShell, DonutChart, DashedButton, EmptyState, KpiCard, KpiGrid, PageHeader, TableHeader, } from './shared';
+import { COLORS, barOptions, formatDate, formatNumber, formatPercent, humanize, initials, lastMonths, monthKey, timeAgo, toneFor, } from './dashboardTheme';
 
 const ROLE_ORDER = ['OWNER', 'MANAGER', 'HR', 'STAFF'];
 const ROLE_COLORS = [COLORS.brown, COLORS.rust, COLORS.tan, COLORS.walnut, COLORS.sand, COLORS.muted];

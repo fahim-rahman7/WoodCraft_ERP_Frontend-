@@ -1,14 +1,5 @@
 import { useState } from 'react';
-import {
-  User,
-  Mail,
-  Building2,
-  ChevronDown,
-  ShieldCheck,
-  Gauge,
-  QrCode,
-  Warehouse,
-} from 'lucide-react';
+import { User, Mail, ShieldCheck, Gauge, QrCode, Warehouse } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AuthPageShell } from '../components/AuthPageShell';
 import { AuthBrandPanel } from '../components/AuthBrandPanel';
@@ -49,7 +40,6 @@ export const RegisterPage = () => {
   const navigate = useNavigate();
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
-  const [assignedFacility, setAssignedFacility] = useState('DHK-02');
   const [password, setPassword] = useState('');
   const [agreeTerms, setAgreeTerms] = useState(true);
   const [errorMsg, setErrorMsg] = useState('');
@@ -65,7 +55,6 @@ export const RegisterPage = () => {
       { name: fullName, email, password },
       {
         onSuccess: () => {
-          // Move the new operator to the OTP verification step
           navigate(`/verify-otp?email=${encodeURIComponent(email)}`, { replace: true });
         },
         onError: (err) => {
@@ -134,24 +123,6 @@ export const RegisterPage = () => {
             inputClassName="font-mono"
             placeholder="e.g. tariqul@bengaltimber.com"
           />
-
-          <AuthInput
-            as="select"
-            label="Assigned Facility / Plant"
-            icon={Building2}
-            value={assignedFacility}
-            onChange={(e) => setAssignedFacility(e.target.value)}
-            inputClassName="text-xs font-medium appearance-none"
-            trailing={
-              <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-[#8c6b53]">
-                <ChevronDown className="w-4 h-4" />
-              </div>
-            }
-          >
-            <option value="DHK-02">Dhaka Plant #02 (Savar Industrial Area)</option>
-            <option value="CTG-01">Chittagong Sawmill & Export Terminal (CTG-01)</option>
-            <option value="SYL-01">Sylhet Hardwood Reserve Depot (SYL-01)</option>
-          </AuthInput>
 
           <div>
             <PasswordInput

@@ -1,44 +1,7 @@
 import { Bar } from 'react-chartjs-2';
-import {
-  Activity,
-  ArrowDownLeft,
-  ArrowUpRight,
-  ClipboardList,
-  Factory,
-  Gauge,
-  Hourglass,
-  Package,
-  TriangleAlert,
-  Truck,
-} from 'lucide-react';
-import {
-  Badge,
-  Card,
-  DashboardShell,
-  DonutChart,
-  EmptyState,
-  KpiCard,
-  KpiGrid,
-  LegendDot,
-  PageHeader,
-  ProgressBar,
-  SectionLabel,
-  StackedBar,
-  StatTile,
-  TableHeader,
-} from './shared';
-import {
-  COLORS,
-  CHART_SERIES,
-  barOptions,
-  formatCurrency,
-  formatNumber,
-  formatPercent,
-  humanize,
-  movementDirection,
-  timeAgo,
-  toneFor,
-} from './dashboardTheme';
+import { Activity, ArrowDownLeft, ArrowUpRight, ClipboardList, Factory, Gauge, Hourglass, Package, TriangleAlert, Truck, } from 'lucide-react';
+import { Badge, Card, DashboardShell, DonutChart, EmptyState, KpiCard, KpiGrid, LegendDot, PageHeader, ProgressBar, SectionLabel, StackedBar, StatTile, TableHeader, } from './shared';
+import { COLORS, CHART_SERIES, barOptions, formatCurrency, formatNumber, formatPercent, humanize, movementDirection, timeAgo, toneFor, } from './dashboardTheme';
 
 // Matches the backend low-stock rule (availableQuantity <= 10).
 const LOW_STOCK_THRESHOLD = 10;

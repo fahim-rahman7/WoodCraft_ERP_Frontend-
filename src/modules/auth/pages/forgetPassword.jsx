@@ -1,17 +1,5 @@
 import { useState } from 'react';
-import {
-  ShieldCheck,
-  RotateCcw,
-  Mail,
-  Building2,
-  ChevronDown,
-  ArrowLeft,
-  Headphones,
-  PhoneCall,
-  Gauge,
-  QrCode,
-  Warehouse,
-} from 'lucide-react';
+import { ShieldCheck, RotateCcw, Mail, ArrowLeft, Headphones, PhoneCall, Gauge, QrCode, Warehouse, } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { AuthPageShell } from '../components/AuthPageShell';
 import { AuthBrandPanel } from '../components/AuthBrandPanel';
@@ -106,16 +94,9 @@ export const ForgotPassword = () => {
           </div>
         </div>
 
-        {/* Domain notice */}
-        <AuthAlert variant="warning" className="mt-5">
-          <strong className="font-semibold text-[#3b2316]">Domain Clearance Required:</strong>{' '}
-          Resets are strictly restricted to authenticated plant operators with an active corporate
-          address (
-          <span className="font-semibold text-[#4a2a17]">@bengaltimber.com</span> or registered
-          sawmill tenant domain).
-        </AuthAlert>
 
-        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+
+        <form onSubmit={handleSubmit} className="mt-12 space-y-4">
           <AuthInput
             label="Corporate Work Email"
             icon={Mail}
@@ -127,24 +108,7 @@ export const ForgotPassword = () => {
             placeholder="operator@bengaltimber.com"
           />
 
-          <AuthInput
-            as="select"
-            label="Assigned Plant / Terminal Node"
-            icon={Building2}
-            labelRight="Optional Routing"
-            value={terminalNode}
-            onChange={(e) => setTerminalNode(e.target.value)}
-            inputClassName="text-xs font-medium appearance-none"
-            trailing={
-              <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-[#8c6b53]">
-                <ChevronDown className="w-4 h-4" />
-              </div>
-            }
-          >
-            <option value="CTG-01">Chittagong Sawmill & Export Terminal (CTG-01)</option>
-            <option value="DHK-02">Savar Joinery & Kiln Plant #02 (DHK-02)</option>
-            <option value="SYL-01">Sylhet Hardwood Reserve Depot (SYL-01)</option>
-          </AuthInput>
+
 
           <AuthSubmitButton loading={isPending} className="mt-2">
             Send Recovery Link &amp; OTP
@@ -165,10 +129,6 @@ export const ForgotPassword = () => {
 
         {/* Terminal fallback */}
         <div className="mt-6 pt-5 border-t border-[#ebdccd]/80">
-          <div className="text-[10px] font-bold uppercase tracking-wider text-[#9c8472] text-center mb-3">
-            Terminal Fallback
-          </div>
-
           <div className="flex items-center justify-between text-xs mb-3">
             <Link
               to="/login"
@@ -184,27 +144,6 @@ export const ForgotPassword = () => {
               <Headphones className="w-3 h-3" />
               Contact Plant IT Admin
             </a>
-          </div>
-
-          <div className="p-3 rounded-xl bg-[#f7f2eb] border border-[#ebdccd] flex items-center justify-between text-xs text-[#523c2d]">
-            <div className="flex items-center gap-2">
-              <PhoneCall className="w-3.5 h-3.5 text-[#8b5a2b]" />
-              <span>
-                Plant Dispatch Desk:{' '}
-                <strong className="font-mono text-[#2b170e]">+880 (02) 988-2101 ext #402</strong>
-              </span>
-            </div>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold border border-emerald-200">
-              24/7 SHIFT
-            </span>
-          </div>
-
-          <div className="mt-4 text-[10px] font-mono text-[#8c7462] flex items-center justify-between">
-            <span>TERMINAL AUTH: CTG-RECOVERY-GATEWAY</span>
-            <span className="flex items-center gap-1">
-              <ShieldCheck className="w-3 h-3 text-[#7a573e]" />
-              BD Cyber Act Standards • ISO 9001:2015
-            </span>
           </div>
         </div>
       </AuthCard>

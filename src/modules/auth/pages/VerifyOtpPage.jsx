@@ -1,15 +1,5 @@
 import { useState } from 'react';
-import {
-  ShieldCheck,
-  RotateCcw,
-  ArrowLeft,
-  Headphones,
-  Clock,
-  Gauge,
-  QrCode,
-  Warehouse,
-  Box,
-} from 'lucide-react';
+import { ShieldCheck, RotateCcw, ArrowLeft, Headphones, Clock, Gauge, QrCode, Warehouse, Box, } from 'lucide-react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { AuthPageShell } from '../components/AuthPageShell';
 import { AuthBrandPanel } from '../components/AuthBrandPanel';
@@ -256,15 +246,6 @@ export const VerifyOtpPage = () => {
             <Headphones className="w-3.5 h-3.5" />
             <span>Need help? Contact Plant IT Admin</span>
           </a>
-        </div>
-
-        {/* Session info bar */}
-        <div className="mt-4 p-2.5 rounded-lg bg-[#f7f2eb] border border-[#ebdccd] flex items-center justify-between text-[11px] font-mono text-[#8c7462]">
-          <div className="flex items-center gap-1.5">
-            <Box className="w-3.5 h-3.5 text-[#7a4825]" />
-            <span>SESSION: 0x9F41-TK-CTG</span>
-          </div>
-          <span className="font-semibold text-[#5a3a25]">2FA-MFA ACTIVE</span>
         </div>
       </AuthCard>
     </AuthPageShell>

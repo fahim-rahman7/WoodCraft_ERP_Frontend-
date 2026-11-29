@@ -1,14 +1,5 @@
 import { useState } from 'react';
-import {
-  Mail,
-  ArrowRight,
-  Warehouse,
-  ChevronDown,
-  Clock,
-  ShieldCheck,
-  Gauge,
-  QrCode,
-} from 'lucide-react';
+import { Mail, ArrowRight, Warehouse, ChevronDown, Clock, ShieldCheck, Gauge, QrCode, } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { AuthPageShell } from '../components/AuthPageShell';
 import { AuthBrandPanel } from '../components/AuthBrandPanel';
@@ -176,24 +167,7 @@ export const LoginPage = () => {
           </Link>
         </div>
 
-        {/* Default node switcher */}
-        <div className="mt-4 pt-4 border-t border-[#ebdccd]/70 flex items-center justify-between text-xs text-[#715440]">
-          <div className="flex items-center gap-2">
-            <Warehouse className="w-3.5 h-3.5 text-[#8b5a2b]" />
-            <span className="text-[11px] text-[#8c7462]">Default Node:</span>
-            <span className="font-mono font-semibold text-[#2b170e]">{defaultNode}</span>
-          </div>
-          <button
-            type="button"
-            onClick={() =>
-              setDefaultNode(defaultNode === 'CTG-MILL-MAIN' ? 'SAVAR-YARD-02' : 'CTG-MILL-MAIN')
-            }
-            className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#4a2a17] hover:underline cursor-pointer"
-          >
-            <span>Switch Node</span>
-            <ChevronDown className="w-3 h-3" />
-          </button>
-        </div>
+
       </AuthCard>
 
       {/* Security compliance stamp */}

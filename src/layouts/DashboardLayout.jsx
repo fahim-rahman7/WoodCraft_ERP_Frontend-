@@ -36,7 +36,7 @@ export const DashboardLayout = () => {
   const { currentOrg } = useTenant();
   const { mutate: logout, isPending } = useLogout();
 
-  // ইউজারের বর্তমান রোল (currentOrg থেকে নেওয়া, না থাকলে ডিফল্ট OWNER)
+  // ইউজারের বর্তমান রোল (currentOrg থেকে নেওয়া, না থাকলে ডিফল্ট STAFF)
   const userRole = currentOrg?.myRole || 'STAFF';
 
   // স্ক্রিনশট অনুযায়ী সমস্ত মেনু ও সেকশন এবং কোন রোলের জন্য কোনটি দৃশ্যমান হবে তার ম্যাপিং
