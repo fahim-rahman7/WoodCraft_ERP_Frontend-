@@ -22,9 +22,11 @@ import { BillingPage } from '../modules/billing/pages/BillingPage';
 // Common Error Pages
 import { UnauthorizedPage } from '../pages/UnauthorizedPage';
 import { NotFoundPage } from '../pages/NotFoundPage';
-import { SuppliersPage } from '../modules/procurement/suppliers/pages/SuppliersPage';
-import { AddSupplierPage } from '../modules/procurement/suppliers/pages/AddSupplierPage';
-import { SupplierDetailsPage } from '../modules/procurement/suppliers/pages/SupplierDetailsPage';
+// -----procurement pages
+import SuppliersPage from '../modules/procurement/suppliers/pages/SuppliersPage';
+import AddSupplierPage from '../modules/procurement/suppliers/pages/AddSupplierPage';
+import SupplierDetailsPage from '../modules/procurement/suppliers/pages/SupplierDetailsPage';
+import PurchaseOrderPage from '../modules/procurement/purchaseOrder/pages/PurchaseOrderPage';
 
 export const AppRoutes = () => {
   return (
@@ -48,11 +50,12 @@ export const AppRoutes = () => {
       <Route element={<ProtectedRoute />}>
         <Route element={<DashboardLayout />}>
           <Route path="/dashboard" element={<DashboardPage />} />
-          {/* Add Supplier opens as a slide-over on top of the Suppliers list */}
+          {/* ------suppliers (add supplier opens as a slide-over on top of the list) */}
           <Route path="/suppliers" element={<SuppliersPage />}>
             <Route path="add" element={<AddSupplierPage />} />
           </Route>
           <Route path="/suppliers/:supplierId" element={<SupplierDetailsPage />} />
+          <Route path="/purchase-orders" element={<PurchaseOrderPage />} />
           <Route path="/inventory" element={<StocksPage />} />
           {/* Billing & Subscription Route */}
           <Route path="/billing" element={<BillingPage />} />

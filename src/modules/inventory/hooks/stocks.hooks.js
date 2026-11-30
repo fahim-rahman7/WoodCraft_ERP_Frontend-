@@ -1,11 +1,11 @@
-import { useQuery } from '@tanstack/react-query';
-import { getStockSummaryApi } from '../api/stocks.api';
+import { useQuery } from "@tanstack/react-query";
+import { getStockSummary } from "../api/stocks.api";
 
-export const useStockSummary = (orgId, params) => {
+// -----stock summary (only call when org is selected)
+export function useStockSummary(orgId, params) {
   return useQuery({
-    queryKey: ['stocks', 'summary', orgId, params],
-    queryFn: () => getStockSummaryApi({ orgId, params }),
-    select: (response) => response?.data || [],
+    queryKey: ["stocks", "summary", orgId, params],
+    queryFn: () => getStockSummary(orgId, params),
     enabled: !!orgId,
   });
-};
+}

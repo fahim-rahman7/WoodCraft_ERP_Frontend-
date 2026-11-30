@@ -2,68 +2,67 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   createSupplier,
   deleteSupplier,
-  getSupplierById,
+  getSingleSupplier,
   getSuppliers,
   updateSupplier,
 } from "../api/suppliers.api";
 
-// -----get suppliers
+// -----supplier list (only call when org is selected)
 export function useSuppliers(orgId, params) {
   return useQuery({
     queryKey: ["suppliers", orgId, params],
-    queryFn: () => getSuppliers({ orgId, params }),
-    select: (response) => response?.data || [],
+    queryFn: () => getSuppliers(orgId, params),
     enabled: !!orgId,
   });
 }
 
-// -----create supplier (refreshes the supplier list after saving)
+// -----single supplier
+export function useSingleSupplier(orgId, supplierId) {
+  return useQuery({
+    queryKey: ["supplier", orgId, supplierId],
+    queryFn: () => getSingleSupplier(orgId, supplierId),
+    enabled: !!orgId && !!supplierId,
+    retry: false,
+  });
+}
+
+// -----create supplier
 export function useCreateSupplier() {
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: createSupplier,
     onSuccess: () => {
+      // ----new supplier shows in the list
       queryClient.invalidateQueries({ queryKey: ["suppliers"] });
     },
   });
 }
 
-// -----single supplier details
-export function useSupplier(orgId, supplierId) {
-  return useQuery({
-    queryKey: ["supplier", orgId, supplierId],
-    queryFn: () => getSupplierById({ orgId, supplierId }),
-    select: (response) => response?.data || null,
-    enabled: !!orgId && !!supplierId,
-    retry: false,
-  });
-}
-
-// -----update supplier (refreshes the details and the list after saving)
+// -----update supplier
 export function useUpdateSupplier() {
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: updateSupplier,
-    onSuccess: (_response, { orgId, supplierId }) => {
-      queryClient.invalidateQueries({ queryKey: ["supplier", orgId, supplierId] });
+    onSuccess: (_data, { orgId, supplierId }) => {
+      // ----details page and list both change
+      queryClient.invalidateQueries({
+        queryKey: ["supplier", orgId, supplierId],
+      });
       queryClient.invalidateQueries({ queryKey: ["suppliers"] });
     },
   });
 }
 
 // -----delete supplier
-// onDeleted runs first (e.g. leave the details page), then the deleted supplier's
-// cached details are dropped and the supplier list is refreshed.
-export function useDeleteSupplier({ onDeleted } = {}) {
+export function useDeleteSupplier() {
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: deleteSupplier,
-    onSuccess: (_response, { orgId, supplierId }) => {
-      onDeleted?.();
-      queryClient.removeQueries({ queryKey: ["supplier", orgId, supplierId] });
+    onSuccess: () => {
+      // ----deleted supplier leaves the list
       queryClient.invalidateQueries({ queryKey: ["suppliers"] });
     },
   });
