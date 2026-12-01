@@ -12,6 +12,7 @@ import {
   Truck,
 } from "lucide-react";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useTenant } from "../../../../context/TenantContext";
 import {
   formatCurrency,
@@ -120,6 +121,8 @@ const FilterSelect = ({ value, onChange, children, className = "w-40" }) => {
 };
 
 const PurchaseOrderPage = () => {
+  const navigate = useNavigate();
+
   // -----active org
   const { currentOrg } = useTenant();
 
@@ -213,11 +216,16 @@ const PurchaseOrderPage = () => {
         subtitle={`Track timber, hardware and consumable orders across sawmills and wharves for ${currentOrg?.name || "your workspace"}.`}
         actions={
           <>
-            {/* ----export and new po: only design for now */}
+            {/* ----export: only design for now */}
             <ActionButton variant="secondary" icon={Download}>
               Export
             </ActionButton>
-            <ActionButton icon={Plus}>New Purchase Order</ActionButton>
+            <ActionButton
+              icon={Plus}
+              onClick={() => navigate("/purchase-orders/new")}
+            >
+              New Purchase Order
+            </ActionButton>
           </>
         }
       />
