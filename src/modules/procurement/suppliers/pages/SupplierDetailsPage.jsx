@@ -262,9 +262,25 @@ const SupplierDetailsPage = () => {
             <Trash2 className="h-4 w-4" />
             Delete
           </button>
-          {/* ----create po: only design for now */}
-          <ActionButton icon={Plus}>Create Purchase Order</ActionButton>
+          {/* ----create po opens the create page with this supplier selected (only active supplier) */}
+          <button
+            type="button"
+            onClick={() =>
+              navigate(`/purchase-orders/new?supplierId=${supplier._id}`)
+            }
+            disabled={supplier.status !== "ACTIVE"}
+            className="inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-md bg-[#3b2213] px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#4d2e1a] disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <Plus className="h-4 w-4" />
+            Create Purchase Order
+          </button>
         </div>
+        {supplier.status !== "ACTIVE" && (
+          <p className="mt-2 text-xs text-[#8a7b6f]">
+            Inactive suppliers can&apos;t get new purchase orders. Make this
+            supplier active to create one.
+          </p>
+        )}
       </div>
 
       {/* ------summary cards (only design for now) */}

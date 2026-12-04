@@ -12,7 +12,7 @@ import {
   TriangleAlert,
 } from "lucide-react";
 import { useRef, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useTenant } from "../../../../context/TenantContext";
 import {
   formatCurrency,
@@ -82,6 +82,10 @@ const SelectBox = ({ value, onChange, children, className = "" }) => {
 const CreatePurchaseOrderPage = () => {
   const navigate = useNavigate();
 
+  // -----supplier from the url (?supplierId=... when opened from supplier details)
+  const [searchParams] = useSearchParams();
+  const supplierFromUrl = searchParams.get("supplierId") || "";
+
   // -----active org
   const { currentOrg } = useTenant();
   const orgId = currentOrg?._id;
@@ -106,7 +110,7 @@ const CreatePurchaseOrderPage = () => {
   } = useCreatePurchaseOrder();
 
   // -----form values
-  const [supplierId, setSupplierId] = useState("");
+  const [supplierId, setSupplierId] = useState(supplierFromUrl);
   const [expectedDate, setExpectedDate] = useState("");
   const [remarks, setRemarks] = useState("");
   const [lines, setLines] = useState([emptyLine("line-1")]);
@@ -160,6 +164,11 @@ const CreatePurchaseOrderPage = () => {
       setFormError("Please select a supplier.");
       return;
     }
+    // ----supplier from the url may be inactive (not in the active list)
+    if (!selectedSupplier) {
+      setFormError("This supplier is not active. Please select an active supplier.");
+      return;
+    }
     if (filledLines.length === 0) {
       setFormError("Add at least one line item.");
       return;
@@ -204,13 +213,13 @@ const CreatePurchaseOrderPage = () => {
 
   return (
     <DashboardShell>
-      {/* ------back link */}
+      {/* ------back link (back to the supplier when opened from supplier details) */}
       <Link
-        to="/purchase-orders"
+        to={supplierFromUrl ? `/suppliers/${supplierFromUrl}` : "/purchase-orders"}
         className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#6b5d52] hover:text-[#2a1a10]"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
-        Back to Purchase Orders
+        {supplierFromUrl ? "Back to Supplier" : "Back to Purchase Orders"}
       </Link>
 
       {/* ------page header */}
@@ -260,6 +269,12 @@ const CreatePurchaseOrderPage = () => {
                         {selectedSupplier.email}
                       </span>
                     )}
+                  </p>
+                )}
+                {!suppliersLoading && supplierId && !selectedSupplier && (
+                  <p className="mt-2 text-xs text-red-600">
+                    This supplier is inactive or not found. Pick an active
+                    supplier.
                   </p>
                 )}
                 {!suppliersLoading && suppliers.length === 0 && (
