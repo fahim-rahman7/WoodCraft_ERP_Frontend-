@@ -28,6 +28,7 @@ import {
   PageHeader,
   TableHeader,
 } from "../../../dashboard/components/shared";
+import PoStatusBadge from "../components/PoStatusBadge";
 import { usePurchaseOrders } from "../hooks/purchaseOrder.hooks";
 
 // -----design classes
@@ -48,16 +49,6 @@ const allStatuses = [
   "RECEIVED",
   "CANCELLED",
 ];
-
-// -----status badge colors
-const statusStyle = {
-  DRAFT: "border-[#e2d6c8] bg-[#f6f0e9] text-[#5a3e2b]",
-  PENDING: "border-amber-200 bg-amber-50 text-amber-700",
-  APPROVED: "border-sky-200 bg-sky-50 text-sky-700",
-  PARTIALLY_RECEIVED: "border-orange-200 bg-orange-50 text-orange-700",
-  RECEIVED: "border-emerald-200 bg-emerald-50 text-emerald-700",
-  CANCELLED: "border-red-200 bg-red-50 text-red-700",
-};
 
 // -----order date (old orders may only have createdAt)
 const orderDateOf = (po) => po.orderDate || po.createdAt;
@@ -90,19 +81,6 @@ const inPeriod = (date, period) => {
 // -----sum of one field in a list
 const sumBy = (list, pick) =>
   list.reduce((total, item) => total + (Number(pick(item)) || 0), 0);
-
-// -----status badge
-const StatusBadge = ({ status }) => {
-  return (
-    <span
-      className={`inline-flex whitespace-nowrap rounded border px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider ${
-        statusStyle[status] || statusStyle.DRAFT
-      }`}
-    >
-      {humanize(status)}
-    </span>
-  );
-};
 
 // -----select box with a chevron icon
 const FilterSelect = ({ value, onChange, children, className = "w-40" }) => {
@@ -398,7 +376,8 @@ const PurchaseOrderPage = () => {
                     return (
                       <tr
                         key={po._id}
-                        className={`align-top transition-colors hover:bg-[#fbf8f4] ${isCancelled ? "opacity-60" : ""}`}
+                        onClick={() => navigate(`/purchase-orders/${po._id}`)}
+                        className={`cursor-pointer align-top transition-colors hover:bg-[#fbf8f4] ${isCancelled ? "opacity-60" : ""}`}
                       >
                         {/* ------po number */}
                         <td className="px-5 py-3.5 font-mono text-xs font-semibold text-[#2a1a10]">
@@ -484,7 +463,7 @@ const PurchaseOrderPage = () => {
 
                         {/* ------status */}
                         <td className="px-5 py-3.5">
-                          <StatusBadge status={po.status} />
+                          <PoStatusBadge status={po.status} />
                         </td>
                       </tr>
                     );
