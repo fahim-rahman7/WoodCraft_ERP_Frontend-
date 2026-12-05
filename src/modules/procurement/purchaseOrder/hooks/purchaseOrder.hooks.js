@@ -7,6 +7,7 @@ import {
   getItems,
   getPurchaseOrders,
   getSinglePurchaseOrder,
+  updatePurchaseOrder,
 } from "../api/purchaseOrder.api";
 
 // -----purchase order list (only call when org is selected)
@@ -36,6 +37,22 @@ export function useCreatePurchaseOrder() {
     mutationFn: createPurchaseOrder,
     onSuccess: () => {
       // ----new po shows in the list
+      queryClient.invalidateQueries({ queryKey: ["purchase-orders"] });
+    },
+  });
+}
+
+// -----update purchase order
+export function useUpdatePurchaseOrder() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: updatePurchaseOrder,
+    onSuccess: (_data, { orgId, purchaseOrderId }) => {
+      // ----new supplier, date and notes show on the details page and in the list
+      queryClient.invalidateQueries({
+        queryKey: ["purchase-order", orgId, purchaseOrderId],
+      });
       queryClient.invalidateQueries({ queryKey: ["purchase-orders"] });
     },
   });

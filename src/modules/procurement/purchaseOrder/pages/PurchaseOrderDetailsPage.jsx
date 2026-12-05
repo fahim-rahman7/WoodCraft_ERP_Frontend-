@@ -8,6 +8,7 @@ import {
   Mail,
   MapPin,
   PackageCheck,
+  Pencil,
   Phone,
   Plus,
   StickyNote,
@@ -27,18 +28,21 @@ import {
   shortId,
 } from "../../../dashboard/components/dashboardTheme";
 import {
+  ActionButton,
   ConfirmDialog,
   DashboardShell,
   EmptyState,
   ProgressBar,
   TableHeader,
 } from "../../../dashboard/components/shared";
+import EditPurchaseOrderPanel from "../components/EditPurchaseOrderPanel";
 import PoStatusBadge from "../components/PoStatusBadge";
 import {
   useApprovePurchaseOrder,
   useCancelPurchaseOrder,
   useGoodsReceipts,
   useSinglePurchaseOrder,
+  useUpdatePurchaseOrder,
 } from "../hooks/purchaseOrder.hooks";
 
 // -----design classes
@@ -145,7 +149,8 @@ const PurchaseOrderDetailsPage = () => {
   const { currentOrg } = useTenant();
   const orgId = currentOrg?._id;
 
-  // -----cancel confirm popup
+  // -----edit panel and cancel confirm popup
+  const [editOpen, setEditOpen] = useState(false);
   const [confirmCancelOpen, setConfirmCancelOpen] = useState(false);
 
   // -----purchase order details
@@ -168,6 +173,12 @@ const PurchaseOrderDetailsPage = () => {
 
   // -----tanstack query data destracture
   const {
+    mutate: updatePurchaseOrder,
+    isPending: updatePending,
+    error: updateError,
+    reset: updateReset,
+  } = useUpdatePurchaseOrder();
+  const {
     mutate: approvePurchaseOrder,
     isPending: approvePending,
     error: approveError,
@@ -178,6 +189,29 @@ const PurchaseOrderDetailsPage = () => {
     error: cancelError,
     reset: cancelReset,
   } = useCancelPurchaseOrder();
+
+  // -----edit
+  const handleOpenEdit = () => {
+    updateReset();
+    setEditOpen(true);
+  };
+
+  const handleCloseEdit = () => {
+    setEditOpen(false);
+    updateReset();
+  };
+
+  const handleUpdate = (payload) => {
+    // ----nothing changed, no need to call the api
+    if (Object.keys(payload).length === 0) {
+      setEditOpen(false);
+      return;
+    }
+    updatePurchaseOrder(
+      { orgId, purchaseOrderId, payload },
+      { onSuccess: () => setEditOpen(false) },
+    );
+  };
 
   // -----approve
   const handleApprove = () => {
@@ -250,7 +284,8 @@ const PurchaseOrderDetailsPage = () => {
   // ----one unit shows its name (CFT), mixed units show "units"
   const unitLabel = units.length === 1 ? units[0] : "units";
 
-  // -----what the user can do now
+  // -----what the user can do now (edit and approve only before approval)
+  const canEdit = ["DRAFT", "PENDING"].includes(status);
   const canApprove = ["DRAFT", "PENDING"].includes(status);
   const canCancel = !["RECEIVED", "CANCELLED"].includes(status);
 
@@ -341,8 +376,17 @@ const PurchaseOrderDetailsPage = () => {
             </p>
           </div>
 
-          {/* ------approve and cancel */}
+          {/* ------edit, approve and cancel */}
           <div className="flex flex-wrap items-center gap-2">
+            {canEdit && (
+              <ActionButton
+                variant="secondary"
+                icon={Pencil}
+                onClick={handleOpenEdit}
+              >
+                Edit PO
+              </ActionButton>
+            )}
             {canApprove && (
               <button
                 type="button"
@@ -747,6 +791,23 @@ const PurchaseOrderDetailsPage = () => {
           )}
         </div>
       </section>
+
+      {/* ------edit slide-over */}
+      {editOpen && (
+        <EditPurchaseOrderPanel
+          orgId={orgId}
+          purchaseOrder={purchaseOrder}
+          isPending={updatePending}
+          errorMessage={
+            updateError
+              ? updateError.response?.data?.message ||
+                "Failed to update purchase order."
+              : null
+          }
+          onSubmit={handleUpdate}
+          onClose={handleCloseEdit}
+        />
+      )}
 
       {/* ------cancel confirm */}
       <ConfirmDialog

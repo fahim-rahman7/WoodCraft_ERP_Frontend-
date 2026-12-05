@@ -17,6 +17,15 @@ export const getSinglePurchaseOrder = async (orgId, purchaseOrderId) => {
   return res.data;
 };
 
+// -----update purchase order (only DRAFT or PENDING)
+// ----payload: { supplierId?, expectedDate?, remarks? } (expectedDate "" removes the date)
+export const updatePurchaseOrder = async ({ orgId, purchaseOrderId, payload }) => {
+  const res = await api.patch(`/procurement/purchase/${purchaseOrderId}`, payload, {
+    headers: { "x-organization-id": orgId },
+  });
+  return res.data;
+};
+
 // -----approve purchase order (only DRAFT or PENDING)
 export const approvePurchaseOrder = async ({ orgId, purchaseOrderId }) => {
   const res = await api.post(
