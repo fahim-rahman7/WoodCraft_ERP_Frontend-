@@ -64,6 +64,26 @@ const itemSpecs = (item) => {
     .join(" · ");
 };
 
+// -----status badge text and color
+const stockStatusStyle = {
+  IN_STOCK: { label: "In Stock", tone: "green" },
+  OUT_OF_STOCK: { label: "Out of Stock", tone: "red" },
+  EXHAUSTED: { label: "Exhausted", tone: "amber" },
+  EXPIRED: { label: "Expired", tone: "red" },
+  CANCELLED: { label: "Cancelled", tone: "neutral" },
+};
+
+// -----status of one stock row from real data
+// ----batch status comes first (exhausted / expired / cancelled), then available qty (0 = out of stock)
+const stockStatusOf = (stock) => {
+  const batchStatus = stock.batchId?.status;
+  if (batchStatus && batchStatus !== "ACTIVE" && stockStatusStyle[batchStatus]) {
+    return batchStatus;
+  }
+  if ((Number(stock.availableQuantity) || 0) <= 0) return "OUT_OF_STOCK";
+  return "IN_STOCK";
+};
+
 // -----quantity with its unit (320 CFT)
 const Qty = ({ value, unit, className = "" }) => {
   return (
@@ -234,6 +254,7 @@ export const StocksPage = () => {
                   {stocks.map((stock) => {
                     const unit = stock.itemId?.unit;
                     const specs = itemSpecs(stock.itemId);
+                    const status = stockStatusStyle[stockStatusOf(stock)];
                     return (
                       <tr
                         key={stock._id}
@@ -312,9 +333,9 @@ export const StocksPage = () => {
                           />
                         </td>
 
-                        {/* ------status */}
+                        {/* ------status (from batch status and available qty) */}
                         <td className="px-5 py-3.5">
-                          <Badge tone="green">ACTIVE</Badge>
+                          <Badge tone={status.tone}>{status.label}</Badge>
                         </td>
                       </tr>
                     );
