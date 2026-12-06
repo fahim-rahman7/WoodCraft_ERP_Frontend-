@@ -13,6 +13,7 @@ import { RegisterPage } from '../modules/auth/pages/RegisterPage';
 import { VerifyOtpPage } from '../modules/auth/pages/VerifyOtpPage';
 import { DashboardPage } from '../modules/dashboard/pages/DashboardPage';
 import { StocksPage } from '../modules/inventory/pages/StocksPage';
+import ItemsPage from '../modules/inventory/pages/ItemsPage';
 import { SalesPage } from '../modules/sales/pages/SalesPage';
 import { SelectOrgPage } from '../modules/organization/pages/SelectOrgPage';
 
@@ -61,6 +62,7 @@ export const AppRoutes = () => {
           <Route path="/purchase-orders/new" element={<CreatePurchaseOrderPage />} />
           <Route path="/purchase-orders/:purchaseOrderId" element={<PurchaseOrderDetailsPage />} />
           <Route path="/inventory" element={<StocksPage />} />
+          <Route path="/items" element={<ItemsPage />} />
           {/* Billing & Subscription Route */}
           <Route path="/billing" element={<BillingPage />} />
           {/* Role-restricted Route (Aligned with Mongoose Enum: 'OWNER', 'MANAGER') */}
