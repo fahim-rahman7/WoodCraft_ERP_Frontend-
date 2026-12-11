@@ -1,5 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { createItem, getCategories, getItems } from "../api/items.api";
+import {
+  createItem,
+  getCategories,
+  getItems,
+  getSingleItem,
+} from "../api/items.api";
 
 // -----item list (only call when org is selected)
 export function useItems(orgId, params) {
@@ -7,6 +12,16 @@ export function useItems(orgId, params) {
     queryKey: ["items", orgId, params],
     queryFn: () => getItems(orgId, params),
     enabled: !!orgId,
+  });
+}
+
+// -----single item
+export function useSingleItem(orgId, itemId) {
+  return useQuery({
+    queryKey: ["item", orgId, itemId],
+    queryFn: () => getSingleItem(orgId, itemId),
+    enabled: !!orgId && !!itemId,
+    retry: false,
   });
 }
 

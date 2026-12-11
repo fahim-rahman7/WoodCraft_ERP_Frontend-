@@ -9,6 +9,14 @@ export const getItems = async (orgId, params) => {
   return res.data;
 };
 
+// -----get single item (category name comes with it)
+export const getSingleItem = async (orgId, itemId) => {
+  const res = await api.get(`/inventory/items/${itemId}`, {
+    headers: { "x-organization-id": orgId },
+  });
+  return res.data;
+};
+
 // -----create item (sku must be unique in the org)
 export const createItem = async ({ orgId, payload }) => {
   const res = await api.post("/inventory/items", payload, {

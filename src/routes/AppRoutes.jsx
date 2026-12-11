@@ -15,6 +15,7 @@ import { DashboardPage } from '../modules/dashboard/pages/DashboardPage';
 import { StocksPage } from '../modules/inventory/pages/StocksPage';
 import ItemsPage from '../modules/inventory/pages/ItemsPage';
 import CreateItemPage from '../modules/inventory/pages/CreateItemPage';
+import ItemDetailsPage from '../modules/inventory/pages/ItemDetailsPage';
 import { SalesPage } from '../modules/sales/pages/SalesPage';
 import { SelectOrgPage } from '../modules/organization/pages/SelectOrgPage';
 
@@ -65,6 +66,7 @@ export const AppRoutes = () => {
           <Route path="/inventory" element={<StocksPage />} />
           <Route path="/items" element={<ItemsPage />} />
           <Route path="/items/new" element={<CreateItemPage />} />
+          <Route path="/items/:itemId" element={<ItemDetailsPage />} />
           {/* Billing & Subscription Route */}
           <Route path="/billing" element={<BillingPage />} />
           {/* Role-restricted Route (Aligned with Mongoose Enum: 'OWNER', 'MANAGER') */}

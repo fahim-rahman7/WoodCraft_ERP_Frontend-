@@ -2,8 +2,6 @@ import {
   Armchair,
   Barcode,
   ChevronDown,
-  FlaskConical,
-  Layers,
   Package,
   PackageX,
   Plus,
@@ -13,7 +11,6 @@ import {
   TreePine,
   TrendingUp,
   TriangleAlert,
-  Wrench,
 } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -31,6 +28,8 @@ import {
   ProgressBar,
   TableHeader,
 } from "../../dashboard/components/shared";
+import ItemTypeBadge from "../components/ItemTypeBadge";
+import { itemTypeStyle } from "../components/itemTypeStyle";
 import { useItems } from "../hooks/items.hooks";
 import { useStockSummary } from "../hooks/stocks.hooks";
 
@@ -46,26 +45,6 @@ const quickButtonClass =
 
 // -----item types (same as backend enum)
 const itemTypes = ["RAW_MATERIAL", "CONSUMABLE", "FINISHED_GOODS", "HARDWARE"];
-
-// -----type badge color and row icon
-const typeStyle = {
-  RAW_MATERIAL: {
-    className: "border-[#3b2213] bg-[#3b2213] text-white",
-    icon: Layers,
-  },
-  FINISHED_GOODS: {
-    className: "border-emerald-800 bg-emerald-800 text-white",
-    icon: Armchair,
-  },
-  HARDWARE: {
-    className: "border-[#e2d6c8] bg-[#efe7dd] text-[#5a3e2b]",
-    icon: Wrench,
-  },
-  CONSUMABLE: {
-    className: "border-amber-200 bg-amber-100 text-amber-800",
-    icon: FlaskConical,
-  },
-};
 
 // -----sum of one field in a list
 const sumBy = (list, pick) =>
@@ -141,19 +120,6 @@ const FilterSelect = ({ value, onChange, children, className = "w-40" }) => {
       </select>
       <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8a6a52]" />
     </div>
-  );
-};
-
-// -----item type badge (RAW_MATERIAL)
-const TypeBadge = ({ type }) => {
-  return (
-    <span
-      className={`inline-flex whitespace-nowrap rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider ${
-        typeStyle[type]?.className || typeStyle.HARDWARE.className
-      }`}
-    >
-      {type || "—"}
-    </span>
   );
 };
 
@@ -502,14 +468,15 @@ const ItemsPage = () => {
               />
               <tbody className="divide-y divide-[#f1ebe3]">
                 {filteredItems.map((item) => {
-                  const Icon = typeStyle[item.itemType]?.icon || Package;
+                  const Icon = itemTypeStyle[item.itemType]?.icon || Package;
                   const specs = itemSpecs(item);
                   const moisture = item.woodAttributes?.moistureContent;
                   const stock = stockOf[item._id];
                   return (
                     <tr
                       key={item._id}
-                      className="align-middle transition-colors hover:bg-[#fbf8f4]"
+                      onClick={() => navigate(`/items/${item._id}`)}
+                      className="cursor-pointer align-middle transition-colors hover:bg-[#fbf8f4]"
                     >
                       {/* ------icon, name, badges, sku and specs */}
                       <td className="px-5 py-3.5">
@@ -557,7 +524,7 @@ const ItemsPage = () => {
 
                       {/* ------type */}
                       <td className="px-5 py-3.5">
-                        <TypeBadge type={item.itemType} />
+                        <ItemTypeBadge type={item.itemType} />
                       </td>
 
                       {/* ------unit */}
