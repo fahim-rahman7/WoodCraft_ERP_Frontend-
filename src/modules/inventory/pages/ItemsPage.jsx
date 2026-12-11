@@ -6,6 +6,7 @@ import {
   Layers,
   Package,
   PackageX,
+  Plus,
   RotateCcw,
   Search,
   ShieldCheck,
@@ -15,6 +16,7 @@ import {
   Wrench,
 } from "lucide-react";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useTenant } from "../../../context/TenantContext";
 import {
   formatNumber,
@@ -22,6 +24,7 @@ import {
   humanize,
 } from "../../dashboard/components/dashboardTheme";
 import {
+  ActionButton,
   DashboardShell,
   EmptyState,
   MetricCard,
@@ -77,7 +80,11 @@ const itemSpecs = (item) => {
     ? `${wood.thickness} × ${wood.width} × ${wood.length}`
     : null;
 
-  return [size, wood.grade && `Grade ${wood.grade}`, wood.species]
+  // ----"A" shows as Grade A, a grade that already says "Grade" stays as it is
+  const grade =
+    wood.grade && (/^grade/i.test(wood.grade) ? wood.grade : `Grade ${wood.grade}`);
+
+  return [size, grade, wood.species]
     .filter(Boolean)
     .join(" · ");
 };
@@ -190,6 +197,8 @@ const StockLevel = ({ stock, unit, loading, failed }) => {
 };
 
 const ItemsPage = () => {
+  const navigate = useNavigate();
+
   // -----active org
   const { currentOrg } = useTenant();
   const orgId = currentOrg?._id;
@@ -425,6 +434,10 @@ const ItemsPage = () => {
             <RotateCcw className="h-3.5 w-3.5" />
             Reset Filters
           </button>
+          {/* ----opens the create item page */}
+          <ActionButton icon={Plus} onClick={() => navigate("/items/new")}>
+            Add Item
+          </ActionButton>
         </div>
       </section>
 

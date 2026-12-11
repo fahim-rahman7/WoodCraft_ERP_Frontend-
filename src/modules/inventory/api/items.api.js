@@ -8,3 +8,20 @@ export const getItems = async (orgId, params) => {
   });
   return res.data;
 };
+
+// -----create item (sku must be unique in the org)
+export const createItem = async ({ orgId, payload }) => {
+  const res = await api.post("/inventory/items", payload, {
+    headers: { "x-organization-id": orgId },
+  });
+  return res.data;
+};
+
+// -----categories for the item form (filters: status, search)
+export const getCategories = async (orgId, params) => {
+  const res = await api.get("/inventory/category", {
+    headers: { "x-organization-id": orgId },
+    params,
+  });
+  return res.data;
+};
