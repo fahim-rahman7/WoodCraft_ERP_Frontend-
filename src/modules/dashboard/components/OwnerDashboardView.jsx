@@ -1,42 +1,8 @@
 import { useNavigate } from 'react-router-dom';
 import { Bar } from 'react-chartjs-2';
-import {
-  ArrowRight,
-  BadgeCheck,
-  Boxes,
-  Building2,
-  ChartPie,
-  CreditCard,
-  MailPlus,
-  ShieldCheck,
-  UserPlus,
-  Users,
-} from 'lucide-react';
-import {
-  ActionButton,
-  Badge,
-  Card,
-  DashboardShell,
-  DashedButton,
-  DonutChart,
-  KpiCard,
-  KpiGrid,
-  LegendDot,
-  Notice,
-  PageHeader,
-  SectionLabel,
-  StackedBar,
-  StatTile,
-} from './shared';
-import {
-  COLORS,
-  barOptions,
-  formatNumber,
-  formatPercent,
-  humanize,
-  shortId,
-  toneFor,
-} from './dashboardTheme';
+import { ArrowRight, BadgeCheck, Boxes, Building2, ChartPie, CreditCard, MailPlus, ShieldCheck, UserPlus, Users, } from 'lucide-react';
+import { ActionButton, Badge, Card, DashboardShell, DashedButton, DonutChart, KpiCard, KpiGrid, LegendDot, Notice, PageHeader, SectionLabel, StackedBar, StatTile, } from './shared';
+import { COLORS, barOptions, formatNumber, formatPercent, humanize, shortId, toneFor, } from './dashboardTheme';
 
 export const OwnerDashboardView = ({ data, org, onOpenInvite }) => {
   const navigate = useNavigate();

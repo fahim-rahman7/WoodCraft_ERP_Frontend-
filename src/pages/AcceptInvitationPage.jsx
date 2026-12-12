@@ -1,111 +1,262 @@
 import { useState } from 'react';
-import { useSearchParams, useNavigate } from 'react-router-dom';
+import { useQuery } from '@tanstack/react-query';
+import {
+  User,
+  UserCheck,
+  UserPlus,
+  Gauge,
+  QrCode,
+  Warehouse,
+  CheckCircle2,
+  ArrowRight,
+  Building2,
+} from 'lucide-react';
+import { Link, useSearchParams, useNavigate } from 'react-router-dom';
+import api from '../api/axios';
+import { AuthPageShell } from '../modules/auth/components/AuthPageShell';
+import { AuthBrandPanel } from '../modules/auth/components/AuthBrandPanel';
+import { AuthCard } from '../modules/auth/components/AuthCard';
+import { AuthInput } from '../modules/auth/components/AuthInput';
+import { PasswordInput } from '../modules/auth/components/PasswordInput';
+import { AuthAlert } from '../modules/auth/components/AuthAlert';
+import { AuthSubmitButton } from '../modules/auth/components/AuthSubmitButton';
 import { useAcceptInvitation } from '../modules/invitation/hooks/useInvitationMutations';
+
+const FEATURES = [
+  {
+    icon: Gauge,
+    title: 'Precision Kiln & Moisture Tracking',
+    description:
+      'Real-time moisture content sensor telemetry from green log to kiln-cured specs across automated kilns.',
+    badge: '10% MC',
+  },
+  {
+    icon: QrCode,
+    title: 'End-to-End Batch Traceability',
+    description:
+      'Trace CFT volumes, saw log allocations, and cutting tickets down to individual joinery work orders.',
+    badge: 'CFT Ledger',
+  },
+  {
+    icon: Warehouse,
+    title: 'Multi-Yard & Depot Inventory',
+    description:
+      'Live ledger for raw logs, planed teak, sheesham planks, brass fittings, and dispatch shipments.',
+    badge: 'DAC / CTG',
+  },
+];
 
 export const AcceptInvitationPage = () => {
   const [searchParams] = useSearchParams();
-  const token = searchParams.get('token');
   const navigate = useNavigate();
+  const token = searchParams.get('token') || '';
 
   const [name, setName] = useState('');
   const [password, setPassword] = useState('');
-  const [message, setMessage] = useState({ type: '', text: '' });
-  
-  const { mutate, isPending } = useAcceptInvitation();
+  const [errorMsg, setErrorMsg] = useState('');
+  const [successMsg, setSuccessMsg] = useState('');
+
+  // Fetch invitation info (checks if user already exists, org name, role)
+  const {
+    data: inviteInfo,
+    isLoading: isCheckingInvite,
+    error: inviteFetchError,
+  } = useQuery({
+    queryKey: ['invitation-info', token],
+    queryFn: async () => {
+      const res = await api.get(`/invitation/${token}/info`);
+      return res.data?.data || res.data;
+    },
+    enabled: Boolean(token),
+    retry: false,
+  });
+
+  const { mutate: acceptInvitation, isPending } = useAcceptInvitation();
+
+  const isExistingUser = Boolean(inviteInfo?.userExists);
+  const fetchErrorMessage =
+    inviteFetchError?.response?.data?.message || inviteFetchError?.message;
 
   const handleAccept = (e) => {
     e.preventDefault();
-    setMessage({ type: '', text: '' });
+    setErrorMsg('');
+    setSuccessMsg('');
 
     if (!token) {
-      setMessage({ type: 'error', text: 'Invitation token is missing from the URL.' });
+      setErrorMsg('Invitation token is missing from the link.');
       return;
     }
 
-    mutate(
-      { token, name, password },
-      {
-        onSuccess: (data) => {
-          setMessage({ 
-            type: 'success', 
-            text: data?.message || 'Invitation accepted successfully! Redirecting...' 
-          });
-          
-          // Redirect to dashboard after a short delay
-          setTimeout(() => {
-            navigate('/dashboard');
-          }, 1500);
-        },
-        onError: (err) => {
-          const errorMsg = err.response?.data?.message || 'Failed to accept invitation.';
-          setMessage({ type: 'error', text: errorMsg });
-        },
-      }
-    );
+    if (!isExistingUser && (!name.trim() || !password.trim())) {
+      setErrorMsg('Full name and password are required to set up your account.');
+      return;
+    }
+
+    const payload = isExistingUser
+      ? { token }
+      : { token, name: name.trim(), password };
+
+    acceptInvitation(payload, {
+      onSuccess: (data) => {
+        setSuccessMsg(
+          data?.message || 'Invitation accepted successfully! Redirecting to workspace...'
+        );
+        setTimeout(() => {
+          navigate('/dashboard', { replace: true });
+        }, 1200);
+      },
+      onError: (err) => {
+        setErrorMsg(
+          err.response?.data?.message ||
+            err.message ||
+            'Failed to accept invitation. Please try again.'
+        );
+      },
+    });
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-50 px-4">
-      <div className="max-w-md w-full bg-white rounded-2xl shadow-lg border border-slate-100 p-8">
-        {/* Header / Branding */}
-        <div className="text-center mb-6">
-          <h2 className="text-xl font-bold text-slate-900 tracking-tight">
-            Join Workspace
+    <AuthPageShell
+      brand={
+        <AuthBrandPanel
+          subtitle="TIMBER OS • WORKSPACE ONBOARDING"
+          features={FEATURES}
+          footerLeft="Dhaka Plant #02 & Central Depots"
+          footerRight="Encrypted TLS 1.3 Certified"
+        />
+      }
+    >
+      <AuthCard maxWidth="max-w-[530px]">
+        {/* Header badge */}
+        <div className="flex items-center justify-between gap-2 pb-4 border-b border-[#ebdccd]/70">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#ebdccd]/50 text-[#543b2a] text-[11px] font-semibold tracking-wide border border-[#ddcaa8]/50">
+            {isExistingUser ? (
+              <UserCheck className="w-3.5 h-3.5 text-[#8b5a2b]" />
+            ) : (
+              <UserPlus className="w-3.5 h-3.5 text-[#8b5a2b]" />
+            )}
+            {isExistingUser ? 'EXISTING MEMBER INVITE' : 'WORKSPACE INVITATION'}
+          </div>
+          <span className="text-[11px] font-mono text-[#8c7462]">INVITE-AUTH</span>
+        </div>
+
+        {/* Title */}
+        <div className="mt-5">
+          <h2 className="text-2xl font-bold tracking-tight text-[#2b170e]">
+            Accept organization invitation
           </h2>
-          <p className="text-xs text-slate-500 mt-1">
-            Accept your organization invitation to get started. If you are new, please fill in your details below.
+          <p className="mt-1 text-xs text-[#715440] leading-relaxed">
+            {isCheckingInvite
+              ? 'Verifying your invitation details...'
+              : isExistingUser
+              ? 'Your account is already registered. Click below to join the workspace immediately.'
+              : 'Complete your operator profile below to accept the invitation and enter the workspace.'}
           </p>
         </div>
 
-        {/* Status Message Banner */}
-        {message.text && (
-          <div
-            className={`mb-5 p-3 rounded-xl text-xs font-medium border flex items-center gap-2 ${
-              message.type === 'success'
-                ? 'bg-green-50 text-green-700 border-green-200'
-                : 'bg-red-50 text-red-700 border-red-200'
-            }`}
-          >
-            <span>{message.text}</span>
+        {/* Invited Organization & Role Summary Card */}
+        {inviteInfo && (
+          <div className="mt-4 p-3.5 rounded-xl bg-[#f7f2eb] border border-[#e3d5c1] flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="w-9 h-9 rounded-lg bg-[#ebdccd] flex items-center justify-center text-[#4a2a17] shrink-0">
+                <Building2 className="w-4 h-4" />
+              </div>
+              <div className="min-w-0">
+                <div className="text-xs font-bold text-[#2b170e] truncate">
+                  {inviteInfo.organizationName}
+                </div>
+                <div className="text-[11px] font-mono text-[#715440] truncate">
+                  {inviteInfo.email}
+                </div>
+              </div>
+            </div>
+            <span className="px-2.5 py-1 rounded bg-[#3b1e0f] text-[#faf7f2] text-[10px] font-mono font-bold uppercase shrink-0">
+              {inviteInfo.role}
+            </span>
           </div>
         )}
 
-        <form onSubmit={handleAccept} className="space-y-4">
-          <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1">
-              Full Name <span className="text-slate-400 font-normal">(Optional if account exists)</span>
-            </label>
-            <input
-              type="text"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="e.g. John Doe"
-              className="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
-            />
-          </div>
+        {!token && (
+          <AuthAlert variant="warning" className="mt-5">
+            No invitation token found in the URL. Please open the invitation link from your email.
+          </AuthAlert>
+        )}
 
-          <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1">
-              Password <span className="text-slate-400 font-normal">(Optional if account exists)</span>
-            </label>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
-              className="w-full px-3py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
-            />
-          </div>
+        {fetchErrorMessage && (
+          <AuthAlert variant="error" title="Invalid Invitation" className="mt-5">
+            {fetchErrorMessage}
+          </AuthAlert>
+        )}
 
-          <button
-            type="submit"
-            disabled={isPending || message.type === 'success'}
-            className="w-full mt-2 py-2.5 px-4 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 disabled:opacity-50 text-white rounded-lg text-sm font-medium transition-all shadow-sm cursor-pointer"
+        {errorMsg && (
+          <AuthAlert variant="error" title="Invitation Error" className="mt-5">
+            {errorMsg}
+          </AuthAlert>
+        )}
+
+        {successMsg && (
+          <AuthAlert variant="success" title="Welcome Aboard" className="mt-5">
+            <div className="flex items-center gap-1.5">
+              <CheckCircle2 className="w-4 h-4 shrink-0" />
+              <span>{successMsg}</span>
+            </div>
+          </AuthAlert>
+        )}
+
+        {!isCheckingInvite && !fetchErrorMessage && token && (
+          <form onSubmit={handleAccept} className="mt-6 space-y-4">
+            {!isExistingUser && (
+              <>
+                <AuthInput
+                  label="Full Name"
+                  icon={User}
+                  labelRight="Required"
+                  type="text"
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Tariqul Islam"
+                />
+
+                <div>
+                  <PasswordInput
+                    label="Password"
+                    labelRight="(min 6 characters)"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    required
+                    minLength={6}
+                    placeholder="••••••••••••"
+                  />
+                  <p className="mt-1 text-[11px] text-[#8c7462]">
+                    Set a password to activate your new WoodCraft ERP account.
+                  </p>
+                </div>
+              </>
+            )}
+
+            <AuthSubmitButton
+              loading={isPending}
+              disabled={Boolean(successMsg)}
+              className="mt-2"
+            >
+              {isPending ? 'Accepting Invitation...' : 'Accept Invitation'}
+            </AuthSubmitButton>
+          </form>
+        )}
+
+        {/* Footer */}
+        <div className="mt-6 pt-5 border-t border-[#ebdccd]/80 flex items-center justify-between text-xs text-[#523c2d]">
+          <span>WoodCraft ERP Access Control</span>
+          <Link
+            to="/login"
+            className="inline-flex items-center gap-1 font-semibold text-[#4a2a17] hover:underline"
           >
-            {isPending ? 'Processing...' : 'Accept Invitation'}
-          </button>
-        </form>
-      </div>
-    </div>
+            <span>Go to Login</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+      </AuthCard>
+    </AuthPageShell>
   );
 };

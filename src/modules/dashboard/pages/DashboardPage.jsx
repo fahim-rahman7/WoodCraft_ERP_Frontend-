@@ -12,8 +12,6 @@ export const DashboardPage = () => {
   const { currentOrg } = useTenant();
   const [isInviteModalOpen, setIsInviteModalOpen] = useState(false);
 
-  // active membership থেকে currentOrg-এর সাপেক্ষে ইউজারের রোল বের করা 
-  // (ধরে নিচ্ছি currentOrg অবজেক্টের ভেতরে ইউজারর রোল বা মেম্বারশিপ ইনফো আছে, অথবা লোকালস্টোরেজ/টেম্পলেট থেকে আসছে)
   const userRole = currentOrg?.myRole || 'STAFF'; // Fallback to OWNER if not specified
 
   const { data: dashboardData, isLoading, error } = useDashboard(currentOrg?._id, userRole);
